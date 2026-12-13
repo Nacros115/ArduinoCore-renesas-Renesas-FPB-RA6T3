@@ -1,9 +1,6 @@
 ArduinoCore-renesas + Renesas FPB-RA6T3
-
 Arduino support for the Renesas FPB-RA6T3 Fast Prototyping Board (RTK7FPA6T3S00001BE), added to the official ArduinoCore-renesas 1.6.0 core.
-
 The FPB-RA6T3 has Arduino UNO R3–compatible headers, but the official core only supports the RA4M1 (UNO R4, Nano R4) and RA6M5 (Portenta C33, Opta) MCUs. This fork adds a new FPB_RA6T3 variant, so the board can be programmed from the Arduino IDE with the usual Arduino API: digitalWrite, analogRead, Serial, Wire, SPI, EEPROM, etc.
-
 Status: experimental. Everything builds and links with the official Arduino toolchain (gcc 7-2017q4). Testing on real hardware is still in progress. Issues and feedback are welcome.
 
 The board
@@ -18,17 +15,11 @@ In the Arduino IDE, open the Boards Manager and install Arduino UNO R4 Boards. I
 Download this repository, or the release ZIP.
 Copy it into your sketchbook so that you get:
 Documents/Arduino/hardware/arduino-git/renesas/boards.txt
-
 Do not use Sketch → Include Library → Add .ZIP Library. This is a board core, not a library.
-
 Restart the IDE and select Tools → Board → Arduino Renesas + FPB-RA6T3 → Renesas FPB-RA6T3 (R7FA6T3BB, J-Link).
-
 Windows note: if you clone the original ArduinoCore-renesas repository yourself, it contains symbolic links and git submodules. Extracting it fails with "Le client ne dispose pas d'un privilège nécessaire" / "A required privilege is not held by the client". The release ZIP of this fork has all links resolved, so it extracts without Developer Mode.
-
 Uploading
-
 Sketches are flashed at 0x00000000, with no bootloader, through the on-board J-Link OB over SWD.
-
 Install the J-Link Software and Documentation Pack from SEGGER: https://www.segger.com/downloads/jlink/. The upload script finds JLink.exe in C:\Program Files\SEGGER\JLink*. You can also set the JLINK_PATH environment variable to the folder that contains it. On Linux and macOS, JLinkExe must be in the PATH.
 Connect the board with the micro-USB cable.
 Click Upload. If the IDE asks for a port, pick any port, or use Sketch → Upload Using Programmer. The programmer is SEGGER J-Link (FPB-RA6T3 on-board).
@@ -59,32 +50,22 @@ A4 / A5	P003 / P013	AN007 / AN011 (not I2C on this board)
 24 = SW1	P304	user button S1 (IRQ9)
 25 = DAC / 26 = DAC1	P014 / P015	12-bit DAC DA0 / DA1 (Pmod2 pins 10 / 9)
 27 – 43	Pmod / header pins	see pins_arduino.h
-
 Notes:
-
 D3 and D5 share timer GPT1, so they run at the same PWM frequency. Each pin still has its own duty cycle.
 analogRead() returns 12-bit values after analogReadResolution(12).
 Serial ports
-
 The micro-USB connector is wired to the J-Link debugger only. The RA6T3's own USB is not connected, so there is no native USB serial port.
-
 Object	Pins	Peripheral
 Serial	D0 (RX) / D1 (TX)	SCI0
 Serial1	D12 (RX) / D11 (TX), also on Pmod1	SCI9 (shared with SPI)
-
 To read Serial on your PC, connect a 3.3 V USB-serial adapter to D0/D1.
-
 I2C (Wire)
-
 The RA6T3 does not have the classic RIIC peripheral. Its I2C bus is the I3C block running in legacy I2C mode, driven by the FSP r_iic_b_master / r_iic_b_slave drivers. A small compatibility header maps the r_iic_master API that the core uses onto these drivers: variants/FPB_RA6T3/includes/ra/fsp/inc/instances/r_iic_master.h.
-
 Master and slave modes are supported.
 100 kHz, 400 kHz and 1 MHz (Wire.setClock()) are supported. The SCL timings are computed for I3CCLK = 100 MHz, so expect up to about ±10 % on the actual bus frequency.
 At startup, P400 and P401 are driven high to enable the board's I2C pull-up selection. This matches Renesas' example projects.
 Clock configuration
-
 The board has no main crystal fitted, so the system clock comes from the internal HOCO:
-
 Clock	Frequency	Used by
 HOCO → PLL (/2 × 20) → ICLK	200 MHz	CPU
 PCLKA	100 MHz	SCI (UART), SPI
@@ -92,9 +73,7 @@ PCLKB	50 MHz	AGT (millis() / micros())
 PCLKC	50 MHz	ADC
 PCLKD	100 MHz	GPT (PWM, tone())
 I3CCLK	100 MHz	I2C
-
 The 32.768 kHz sub-clock crystal is fitted and enabled.
-
 Supported features
 Feature	Status
 Digital I/O, attachInterrupt	✅
@@ -121,9 +100,7 @@ svd/R7FA6T3BB.svd	Register description for debugging
 cores/arduino/time.cpp	micros() also works on MCUs whose AGT0 is a 32-bit AGTW timer
 libraries/Wire/Wire.cpp	IIC_B clock settings and slave extended configuration (#if WIRE_USES_IIC_B)
 libraries/SoftwareSerial/src/SoftwareSerial.cpp	GPT6/GPT7/IRQ15 events guarded by #ifdef
-
 All core and library changes are guarded, so the existing boards (UNO R4, Portenta C33, …) behave exactly as before.
-
 How the variant was built
 FSP version: Renesas FSP 4.4.0, the first release with RA6T3 support. It is the closest to the FSP 4.0.0 that the Arduino core is written against.
 Configuration headers (ra_cfg/fsp_cfg/**): rendered from the official FSP 4.4.0 pack templates (Renesas.RA_mcu_ra6t3.4.4.0.pack, Renesas.RA.4.4.0.pack), with the Arduino-specific values taken from the Portenta C33 variant.
@@ -134,5 +111,4 @@ Credits and license
 ArduinoCore-renesas by Arduino – LGPL-2.1.
 Renesas Flexible Software Package (FSP) – BSD-3-Clause.
 FPB-RA6T3 port by PULPY_GEMINI_ELRS.
-
 This project is not affiliated with Arduino or Renesas. FPB-RA6T3, RA6T3 and e² studio are trademarks of Renesas Electronics Corporation.
