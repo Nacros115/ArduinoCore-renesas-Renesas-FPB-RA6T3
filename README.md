@@ -197,7 +197,10 @@ All core and library changes are guarded, so the existing boards (UNO R4, Porten
 
 ## Credits and license
 
-- [ArduinoCore-renesas](https://github.com/arduino/ArduinoCore-renesas) by Arduino – LGPL-2.1.
+This repository is released under the **MIT License** (see [`LICENSE`](LICENSE)), like the upstream core.
+Some bundled libraries and the Renesas FSP files keep their own license headers.
+
+- [ArduinoCore-renesas](https://github.com/arduino/ArduinoCore-renesas) by Arduino – MIT License.
 - [Renesas Flexible Software Package (FSP)](https://github.com/renesas/fsp) – BSD-3-Clause.
 - FPB-RA6T3 port by **PULPY_GEMINI_ELRS**.
 

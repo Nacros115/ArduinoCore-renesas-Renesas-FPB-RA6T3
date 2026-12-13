@@ -1,0 +1,8 @@
+-iwithprefixbefore/variants/FPB_RA6T3/includes/ra/fsp/inc
+-iwithprefixbefore/variants/FPB_RA6T3/includes/ra/fsp/inc/api
+-iwithprefixbefore/variants/FPB_RA6T3/includes/ra/fsp/inc/instances
+-iwithprefixbefore/variants/FPB_RA6T3/includes/ra/arm/CMSIS_5/CMSIS/Core/Include
+-iwithprefixbefore/variants/FPB_RA6T3/includes/ra_gen
+-iwithprefixbefore/variants/FPB_RA6T3/includes/ra_cfg/fsp_cfg/bsp
+-iwithprefixbefore/variants/FPB_RA6T3/includes/ra_cfg/fsp_cfg
+-iwithprefixbefore/variants/FPB_RA6T3/includes/ra/fsp/src/r_usb_basic/src/driver/inc
