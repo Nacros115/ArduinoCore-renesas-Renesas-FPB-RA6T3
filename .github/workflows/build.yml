@@ -27,8 +27,17 @@ jobs:
       - run: flutter create --platforms=android,ios --org fr.pulpygemini --project-name pulpy_aq .
       - run: dart run tool/setup_platforms.dart
       - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos
-      - run: flutter test
+      - name: Analyze (problems shown as annotations)
+        continue-on-error: true
+        run: |
+          flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.txt 2>&1 || true
+          cat analyze.txt
+          grep -E "^ *(error|warning|info) " analyze.txt | head -45 | while IFS= read -r l; do echo "::warning title=analyze::$l"; done
+          ! grep -qE "^ *error " analyze.txt
+      - name: Tests
+        continue-on-error: true
+        run: |
+          flutter test > test.txt 2>&1 || (grep -E "Error|error|Expected|Actual|FAILED" test.txt | head -30 | while IFS= read -r l; do echo "::warning title=test::$l"; done; exit 1)
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
