@@ -25,7 +25,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter create --platforms=android,ios --org fr.pulpygemini --project-name pulpy_aq .
-      - run: dart run tool/setup_platforms.dart
+      - run: dart run tool/setup_platforms.dart && rm -f test/widget_test.dart
       - run: flutter pub get
       - name: Analyze (problems shown as annotations)
         continue-on-error: true
@@ -38,7 +38,10 @@ jobs:
         continue-on-error: true
         run: |
           flutter test > test.txt 2>&1 || (grep -E "Error|error|Expected|Actual|FAILED" test.txt | head -30 | while IFS= read -r l; do echo "::warning title=test::$l"; done; exit 1)
-      - run: flutter build apk --release
+      - name: Build APK
+        run: |
+          flutter build apk --release > build.txt 2>&1 || { cat build.txt; grep -iE "error|exception|failed|what went wrong|> " build.txt | grep -v "^\s*$" | head -40 | while IFS= read -r l; do echo "::warning title=build::$l"; done; tail -25 build.txt | while IFS= read -r l; do echo "::warning title=tail::$l"; done; exit 1; }
+          cat build.txt
       - uses: actions/upload-artifact@v4
         with:
           name: pulpy_aq-android
@@ -59,7 +62,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter create --platforms=android,ios --org fr.pulpygemini --project-name pulpy_aq .
-      - run: dart run tool/setup_platforms.dart
+      - run: dart run tool/setup_platforms.dart && rm -f test/widget_test.dart
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
       - run: cd build/ios/iphoneos && mkdir Payload && cp -r Runner.app Payload/ && zip -r pulpy_aq-unsigned.ipa Payload
