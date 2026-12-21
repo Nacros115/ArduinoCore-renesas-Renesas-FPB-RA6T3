@@ -214,6 +214,8 @@ class PuckManager extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _changed() => notifyListeners();
+
   // ------------------------------------------------------------------------------------------------ data
   void _addSample(Puck p, Measurement m) {
     p.last = m;
@@ -327,7 +329,7 @@ class _Link {
         if (m == null) return;
         if (m.type != PuckType.unknown) puck.type = m.type;
         mgr._addSample(puck, m);
-        mgr.notifyListeners();
+        mgr._changed();
       });
       await _meas!.setNotifyValue(true);
       puck.link = LinkState.connected;
