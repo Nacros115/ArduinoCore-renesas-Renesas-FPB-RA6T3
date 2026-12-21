@@ -45,6 +45,10 @@ void _android() {
     var t = g.readAsStringSync();
     t = t.replaceAll(RegExp(r'minSdk\s*=\s*flutter\.minSdkVersion'), 'minSdk = 21');
     t = t.replaceAll(RegExp(r'minSdkVersion\s+flutter\.minSdkVersion'), 'minSdkVersion 21');
+    // the release "lint vital" pass crashes inside some plugins (image_picker) on recent AGP: skip it
+    if (!t.contains('checkReleaseBuilds')) {
+      t = t.replaceFirst(RegExp(r'android\s*\{'), 'android {\n    lint {\n        checkReleaseBuilds = false\n    }');
+    }
     g.writeAsStringSync(t);
   }
 }
