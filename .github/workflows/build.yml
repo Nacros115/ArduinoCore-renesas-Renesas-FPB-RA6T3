@@ -58,7 +58,7 @@ jobs:
           gh release create pulpy-aq-latest pulpy_aq.apk -R ${{ github.repository }} --target ${{ github.sha }} \
             --title "PULPY AQ - APK Android" --notes "APK compilé automatiquement depuis la branche pulpy-aq-app." --prerelease --latest=false
           mkdir apkbr && cd apkbr && git init -q --object-format=sha256 -b apk && cp ../pulpy_aq.apk . && git add pulpy_aq.apk
-          git -c user.name=ci -c user.email=ci@localhost commit -qm "PULPY AQ APK ${{ github.sha }}"
+          git -c user.name="Nayel KHOUATRA" -c user.email="Nacros115@users.noreply.github.com" commit -qm "PULPY AQ APK ${{ github.sha }}"
           git push -f https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }} apk
 
   ios:
